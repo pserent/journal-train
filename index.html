@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal de trajets — Saint-Quentin ↔ Paris</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8f7f4; --surface: #ffffff; --surface2: #f1f0ec;
+      --border: rgba(0,0,0,0.1); --border-strong: rgba(0,0,0,0.2);
+      --text: #1a1a18; --text-muted: #6b6b67; --text-hint: #9b9b96;
+      --accent: #1a3a5c; --accent-light: #e8eef5;
+      --success: #1a6640; --success-bg: #e8f5ee;
+      --warning: #7a4f00; --warning-bg: #fff3d6;
+      --danger: #8b1f1f; --danger-bg: #fdeaea;
+      --neutral: #5a5a56; --neutral-bg: #ececea;
+      --radius: 10px; --radius-sm: 6px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.5; }
+
+    header { background: var(--accent); color: #fff; padding: 0 1.25rem; display: flex; align-items: center; justify-content: space-between; height: 58px; position: sticky; top: 0; z-index: 10; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-left i { font-size: 22px; opacity: 0.8; }
+    .header-title { font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .header-sub { font-size: 11px; opacity: 0.6; }
+    .header-right { display: flex; align-items: center; gap: 8px; }
+    #sync-btn { background: rgba(255,255,255,0.15); border: none; color: #fff; border-radius: var(--radius-sm); padding: 6px 10px; font-size: 12px; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background 0.15s; }
+    #sync-btn:hover { background: rgba(255,255,255,0.25); }
+    #sync-btn:disabled { opacity: 0.5; cursor: default; }
+    #sync-status { font-size: 11px; opacity: 0.7; white-space: nowrap; }
+
+    .main { max-width: 760px; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
+
+    /* Token banner */
+    #token-banner { background: var(--warning-bg); border: 1px solid rgba(122,79,0,0.2); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    #token-banner i { color: var(--warning); font-size: 20px; flex-shrink: 0; }
+    #token-banner p { font-size: 13px; color: var(--warning); flex: 1; min-width: 200px; }
+    #token-input-wrap { display: flex; gap: 8px; width: 100%; margin-top: 8px; }
+    #token-input { flex: 1; font-size: 13px; font-family: monospace; }
+    #token-save-btn { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 7px 14px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+    .tabs { display: flex; gap: 2px; margin-bottom: 1.25rem; background: var(--surface2); padding: 4px; border-radius: var(--radius); }
+    .tab { flex: 1; padding: 8px 10px; border: none; background: none; cursor: pointer; color: var(--text-muted); border-radius: var(--radius-sm); font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s; }
+    .tab.active { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow); }
+    .tab i { font-size: 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+    .card-title { font-size: 14px; font-weight: 600; margin-bottom: 1rem; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group label { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    input, select, textarea { border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 14px; background: var(--surface); color: var(--text); outline: none; font-family: inherit; width: 100%; transition: border-color 0.15s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,58,92,0.1); }
+    textarea { resize: vertical; min-height: 65px; }
+
+    .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 9px 18px; font-size: 14px; cursor: pointer; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-secondary { background: none; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 14px; cursor: pointer; color: var(--text); display: inline-flex; align-items: center; gap: 6px; }
+    .btn-secondary:hover { background: var(--surface2); }
+    .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: var(--radius-sm); background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
+    .btn-sm:hover { border-color: var(--border-strong); color: var(--text); }
+    .btn-row { display: flex; gap: 8px; margin-top: 4px; }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; }
+    .badge-ok { background: var(--success-bg); color: var(--success); }
+    .badge-retard { background: var(--warning-bg); color: var(--warning); }
+    .badge-incident { background: var(--danger-bg); color: var(--danger); }
+    .badge-annule { background: var(--neutral-bg); color: var(--neutral); }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1.25rem; }
+    .metric { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
+    .metric-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 4px; }
+    .metric-value { font-size: 26px; font-weight: 600; line-height: 1; }
+    .metric-value.green { color: var(--success); }
+    .metric-value.red { color: var(--danger); }
+    .metric-value.amber { color: var(--warning); }
+
+    .filter-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+    .filter-row select { flex: 1; min-width: 140px; font-size: 13px; }
+    .trajet-list { display: flex; flex-direction: column; gap: 6px; }
+    .trajet-row { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; grid-template-columns: 78px 1fr auto auto 30px; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .trajet-date { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .trajet-sens { font-size: 14px; }
+    .trajet-train { font-size: 12px; color: var(--text-hint); margin-top: 1px; }
+    .trajet-horaires { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+    .trajet-note { font-size: 11px; color: var(--text-hint); margin-top: 3px; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-hint); }
+    .empty-state i { font-size: 40px; display: block; margin-bottom: 10px; }
+
+    .chart-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .chart-label { font-size: 13px; color: var(--text-muted); width: 100px; flex-shrink: 0; }
+    .chart-bar-bg { flex: 1; background: var(--surface2); border-radius: 4px; height: 18px; overflow: hidden; }
+    .chart-bar { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+    .chart-count { font-size: 13px; color: var(--text-muted); width: 36px; text-align: right; flex-shrink: 0; }
+
+    .notice { font-size: 12px; color: var(--text-muted); padding: 10px 12px; background: var(--accent-light); border-radius: var(--radius-sm); display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; line-height: 1.5; }
+    .notice i { flex-shrink: 0; margin-top: 1px; color: var(--accent); }
+
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px; border-radius: var(--radius); font-size: 13px; z-index: 100; opacity: 0; transition: opacity 0.2s; pointer-events: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .toast.show { opacity: 1; }
+    .toast.success { background: var(--success); }
+    .toast.error { background: var(--danger); }
+
+    @media (max-width: 520px) {
+      .form-row, .form-row.three { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .trajet-row { grid-template-columns: 68px 1fr auto 26px; }
+      .trajet-horaires { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <i class="ti ti-train" aria-hidden="true"></i>
+    <div>
+      <div class="header-title">Journal de trajets</div>
+      <div class="header-sub">Saint-Quentin ↔ Paris</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="sync-status">—</span>
+    <button id="sync-btn" onclick="syncToGitHub()" title="Sauvegarder sur GitHub">
+      <i class="ti ti-brand-github" aria-hidden="true"></i> Sauvegarder
+    </button>
+  </div>
+</header>
+
+<div class="toast" id="toast"></div>
+
+<main class="main">
+
+  <div id="token-banner">
+    <i class="ti ti-key" aria-hidden="true"></i>
+    <p><strong>Token GitHub requis</strong> pour synchroniser vos données. Il sera stocké uniquement dans ce navigateur.</p>
+    <div id="token-input-wrap">
+      <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+      <button id="token-save-btn" onclick="saveToken()">Enregistrer</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" onclick="switchTab('ajouter')"><i class="ti ti-plus"></i> Ajouter</button>
+    <button class="tab" role="tab" onclick="switchTab('historique')"><i class="ti ti-list"></i> Historique</button>
+    <button class="tab" role="tab" onclick="switchTab('stats')"><i class="ti ti-chart-bar"></i> Statistiques</button>
+  </div>
+
+  <!-- Ajouter -->
+  <div id="tab-ajouter" class="section active" role="tabpanel">
+    <div class="card">
+      <div class="card-title">Nouveau trajet</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-date">Date</label>
+          <input type="date" id="f-date" />
+        </div>
+        <div class="form-group">
+          <label for="f-sens">Sens</label>
+          <select id="f-sens">
+            <option value="SQ→Paris">Saint-Quentin → Paris</option>
+            <option value="Paris→SQ">Paris → Saint-Quentin</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row three">
+        <div class="form-group">
+          <label for="f-train">N° train</label>
+          <input type="text" id="f-train" placeholder="ex : 7614" />
+        </div>
+        <div class="form-group">
+          <label for="f-dep">Départ prévu</label>
+          <input type="time" id="f-dep" />
+        </div>
+        <div class="form-group">
+          <label for="f-arr">Arrivée prévue</label>
+          <input type="time" id="f-arr" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="f-statut">Statut</label>
+          <select id="f-statut" onchange="onStatutChange()">
+            <option value="ok">À l'heure</option>
+            <option value="retard">Retard</option>
+            <option value="incident">Incident</option>
+            <option value="annule">Annulé</option>
+          </select>
+        </div>
+        <div class="form-group" id="retard-group" style="display:none;">
+          <label for="f-retard">Retard (minutes)</label>
+          <input type="number" id="f-retard" placeholder="ex : 15" min="1" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label for="f-notes">Notes / motif</label>
+        <textarea id="f-notes" placeholder="ex : Incident de signalisation, train bondé…"></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-save" onclick="ajouterTrajet()">
+          <i class="ti ti-device-floppy"></i> Enregistrer
+        </button>
+        <button class="btn-secondary" onclick="resetForm()">Effacer</button>
+      </div>
+      <div class="notice">
+        <i class="ti ti-info-circle"></i>
+        <span>Les trajets sont sauvegardés localement dans ce navigateur. Cliquez sur <strong>Sauvegarder</strong> (en haut) pour pousser les données sur GitHub.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Historique -->
+  <div id="tab-historique" class="section" role="tabpanel">
+    <div class="filter-row">
+      <select id="filter-sens" onchange="renderHistorique()">
+        <option value="">Tous les sens</option>
+        <option value="SQ→Paris">Saint-Quentin → Paris</option>
+        <option value="Paris→SQ">Paris → Saint-Quentin</option>
+      </select>
+      <select id="filter-statut" onchange="renderHistorique()">
+        <option value="">Tous les statuts</option>
+        <option value="ok">À l'heure</option>
+        <option value="retard">Retard</option>
+        <option value="incident">Incident</option>
+        <option value="annule">Annulé</option>
+      </select>
+      <button class="btn-sm" onclick="exportCSV()"><i class="ti ti-download"></i> CSV</button>
+    </div>
+    <div id="historique-list"></div>
+  </div>
+
+  <!-- Stats -->
+  <div id="tab-stats" class="section" role="tabpanel">
+    <div class="metrics" id="metrics-grid"></div>
+    <div class="card">
+      <div class="card-title">Répartition par statut</div>
+      <div id="chart-statuts"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Perturbations par jour de la semaine</div>
+      <div id="chart-jours"></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ── Config ──
+const GITHUB_OWNER      = 'pserent';
+const GITHUB_REPO       = 'journal-train';       // dépôt public (app)
+const GITHUB_DATA_REPO  = 'journal-train-data';  // dépôt privé (données)
+const GITHUB_FILE       = 'data.json';
+const GITHUB_BRANCH = 'main';
+const LS_DATA_KEY  = 'trajets_v2';
+const LS_TOKEN_KEY = 'gh_token';
+const LS_SHA_KEY   = 'gh_sha';
+
+const STATUT_LABELS = { ok: 'À l\'heure', retard: 'Retard', incident: 'Incident', annule: 'Annulé' };
+const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+
+let trajets = [];
+let ghSha = null; // SHA du fichier sur GitHub (requis pour les mises à jour)
+
+// ── Token ──
+function getToken() { return localStorage.getItem(LS_TOKEN_KEY) || ''; }
+
+function saveToken() {
+  const t = document.getElementById('token-input').value.trim();
+  if (!t.startsWith('ghp_') && !t.startsWith('github_pat_')) {
+    showToast('Format de token invalide', 'error'); return;
+  }
+  localStorage.setItem(LS_TOKEN_KEY, t);
+  document.getElementById('token-banner').style.display = 'none';
+  showToast('Token enregistré', 'success');
+  loadFromGitHub();
+}
+
+function checkToken() {
+  if (getToken()) {
+    document.getElementById('token-banner').style.display = 'none';
+  }
+}
+
+// ── GitHub API ──
+async function ghFetch(method, body) {
+  const token = getToken();
+  if (!token) return null;
+  const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_DATA_REPO}/contents/${GITHUB_FILE}`;
+  const opts = {
+    method,
+    headers: {
+      'Authorization': `Bearer ${token}`,
+      'Accept': 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(url, opts);
+  if (!res.ok) throw new Error(`GitHub ${res.status}: ${await res.text()}`);
+  return res.json();
+}
+
+async function loadFromGitHub() {
+  setSyncStatus('Chargement…');
+  try {
+    const data = await ghFetch('GET');
+    if (!data) { loadLocal(); renderAll(); return; }
+    ghSha = data.sha;
+    localStorage.setItem(LS_SHA_KEY, ghSha);
+    const content = atob(data.content.replace(/\n/g, ''));
+    trajets = JSON.parse(content || '[]');
+    saveLocal();
+    setSyncStatus('Synchronisé · ' + formatTime(new Date()));
+    renderAll();
+  } catch(e) {
+    loadLocal();
+    setSyncStatus('Hors ligne');
+    renderAll();
+  }
+}
+
+async function syncToGitHub() {
+  const token = getToken();
+  if (!token) {
+    document.getElementById('token-banner').style.display = 'flex';
+    showToast('Entrez d\'abord votre token GitHub', 'error');
+    return;
+  }
+  const btn = document.getElementById('sync-btn');
+  btn.disabled = true;
+  setSyncStatus('Sauvegarde…');
+  try {
+    const sha = ghSha || localStorage.getItem(LS_SHA_KEY) || undefined;
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(trajets, null, 2))));
+    const body = {
+      message: `Mise à jour trajets – ${new Date().toLocaleDateString('fr-FR')}`,
+      content,
+      branch: GITHUB_BRANCH
+    };
+    if (sha) body.sha = sha;
+    const res = await ghFetch('PUT', body);
+    ghSha = res.content.sha;
+    localStorage.setItem(LS_SHA_KEY, ghSha);
+    setSyncStatus('Synchronisé · ' + formatTime(new Date()));
+    showToast('Données sauvegardées sur GitHub ✓', 'success');
+  } catch(e) {
+    setSyncStatus('Erreur de sauvegarde');
+    showToast('Erreur : ' + e.message, 'error');
+  }
+  btn.disabled = false;
+}
+
+// ── Local storage ──
+function saveLocal() { try { localStorage.setItem(LS_DATA_KEY, JSON.stringify(trajets)); } catch(e) {} }
+function loadLocal() { try { trajets = JSON.parse(localStorage.getItem(LS_DATA_KEY) || '[]'); } catch(e) { trajets = []; } }
+
+// ── UI helpers ──
+function setSyncStatus(msg) { document.getElementById('sync-status').textContent = msg; }
+
+function showToast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.className = 'toast'; }, 3000);
+}
+
+// ── Navigation ──
+function switchTab(tab) {
+  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', ['ajouter','historique','stats'][i] === tab));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'historique') renderHistorique();
+  if (tab === 'stats') renderStats();
+}
+
+// ── Formulaire ──
+function onStatutChange() {
+  document.getElementById('retard-group').style.display = document.getElementById('f-statut').value === 'retard' ? 'flex' : 'none';
+}
+
+function resetForm() {
+  ['f-train','f-notes','f-retard'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('f-statut').value = 'ok';
+  document.getElementById('retard-group').style.display = 'none';
+  document.getElementById('f-date').value = todayISO();
+}
+
+function ajouterTrajet() {
+  const date = document.getElementById('f-date').value;
+  if (!date) { showToast('Veuillez sélectionner une date', 'error'); return; }
+  const statut = document.getElementById('f-statut').value;
+  const trajet = {
+    id: Date.now(), date,
+    sens: document.getElementById('f-sens').value,
+    train: document.getElementById('f-train').value.trim(),
+    dep: document.getElementById('f-dep').value,
+    arr: document.getElementById('f-arr').value,
+    statut,
+    retard: statut === 'retard' ? (parseInt(document.getElementById('f-retard').value) || 0) : 0,
+    notes: document.getElementById('f-notes').value.trim()
+  };
+  trajets.unshift(trajet);
+  saveLocal();
+  resetForm();
+  const btn = document.getElementById('btn-save');
+  btn.innerHTML = '<i class="ti ti-check"></i> Enregistré !';
+  btn.style.background = '#1a6640';
+  showToast('Trajet ajouté');
+  setTimeout(() => { btn.innerHTML = '<i class="ti ti-device-floppy"></i> Enregistrer'; btn.style.background = ''; }, 2000);
+}
+
+// ── Historique ──
+function renderHistorique() {
+  const fs = document.getElementById('filter-sens').value;
+  const fst = document.getElementById('filter-statut').value;
+  const filtered = trajets.filter(t => (!fs || t.sens === fs) && (!fst || t.statut === fst))
+    .sort((a,b) => b.date.localeCompare(a.date));
+  const el = document.getElementById('historique-list');
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty-state"><i class="ti ti-train"></i><p>Aucun trajet enregistré</p></div>`;
+    return;
+  }
+  el.innerHTML = '<div class="trajet-list">' + filtered.map(t => {
+    const badge = `<span class="badge badge-${t.statut}">${STATUT_LABELS[t.statut]}${t.statut==='retard'&&t.retard?' +'+t.retard+' min':''}</span>`;
+    const note = t.notes ? `<div class="trajet-note" title="${t.notes}">${t.notes}</div>` : '';
+    const horaires = (t.dep && t.arr) ? `${t.dep}→${t.arr}` : t.dep || t.arr || '—';
+    return `<div class="trajet-row">
+      <span class="trajet-date">${formatDate(t.date)}</span>
+      <span><div class="trajet-sens">${t.sens}</div><div class="trajet-train">${t.train?'#'+t.train:''}</div></span>
+      <span class="trajet-horaires">${horaires}</span>
+      <span>${badge}${note}</span>
+      <button class="btn-sm" onclick="supprimerTrajet(${t.id})" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+function supprimerTrajet(id) {
+  if (!confirm('Supprimer ce trajet ?')) return;
+  trajets = trajets.filter(t => t.id !== id);
+  saveLocal();
+  renderHistorique();
+  renderStats();
+  showToast('Trajet supprimé');
+}
+
+// ── Stats ──
+function renderStats() {
+  const total = trajets.length;
+  const ok = trajets.filter(t => t.statut === 'ok').length;
+  const retards = trajets.filter(t => t.statut === 'retard');
+  const pct = total > 0 ? Math.round(ok / total * 100) : 0;
+  const avgRetard = retards.length ? Math.round(retards.reduce((s,t) => s+t.retard,0)/retards.length) : 0;
+  document.getElementById('metrics-grid').innerHTML = `
+    <div class="metric"><div class="metric-label">Trajets</div><div class="metric-value">${total}</div></div>
+    <div class="metric"><div class="metric-label">Ponctualité</div><div class="metric-value ${pct>=80?'green':pct>=60?'amber':'red'}">${pct}%</div></div>
+    <div class="metric"><div class="metric-label">Retards</div><div class="metric-value red">${retards.length}</div></div>
+    <div class="metric"><div class="metric-label">Retard moyen</div><div class="metric-value amber">${avgRetard?avgRetard+' min':'—'}</div></div>`;
+
+  const statuts = ['ok','retard','incident','annule'];
+  const colors = ['#1a6640','#7a4f00','#8b1f1f','#5a5a56'];
+  const counts = statuts.map(s => trajets.filter(t => t.statut===s).length);
+  const maxC = Math.max(...counts, 1);
+  document.getElementById('chart-statuts').innerHTML = statuts.map((s,i) => `
+    <div class="chart-row">
+      <span class="chart-label">${STATUT_LABELS[s]}</span>
+      <div class="chart-bar-bg"><div class="chart-bar" style="width:${Math.round(counts[i]/maxC*100)}%;background:${colors[i]};opacity:0.75;"></div></div>
+      <span class="chart-count">${counts[i]}</span>
+    </div>`).join('');
+
+  const jCount = Array(7).fill(0), jPerturb = Array(7).fill(0);
+  trajets.forEach(t => {
+    if (!t.date) return;
+    const j = new Date(t.date+'T12:00:00').getDay();
+    jCount[j]++;
+    if (t.statut==='retard'||t.statut==='incident') jPerturb[j]++;
+  });
+  const maxJ = Math.max(...jPerturb, 1);
+  document.getElementById('chart-jours').innerHTML = JOURS.map((j,i) => `
+    <div class="chart-row">
+      <span class="chart-label">${j}</span>
+      <div class="chart-bar-bg"><div class="chart-bar" style="width:${Math.round(jPerturb[i]/maxJ*100)}%;background:#8b1f1f;opacity:0.7;"></div></div>
+      <span class="chart-count" style="color:var(--text-hint)">${jPerturb[i]}/${jCount[i]}</span>
+    </div>`).join('');
+}
+
+// ── Export CSV ──
+function exportCSV() {
+  const headers = ['Date','Sens','Train','Départ','Arrivée','Statut','Retard (min)','Notes'];
+  const rows = trajets.map(t => [t.date, t.sens, t.train||'', t.dep||'', t.arr||'', STATUT_LABELS[t.statut], t.retard||0, (t.notes||'').replace(/,/g,' ')]);
+  const csv = [headers,...rows].map(r=>r.join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+  a.download = 'trajets_train.csv';
+  a.click();
+}
+
+// ── Utilitaires ──
+function todayISO() { return new Date().toISOString().slice(0,10); }
+function formatDate(d) { if(!d) return '—'; const [y,m,j]=d.split('-'); return `${j}/${m}/${y.slice(2)}`; }
+function formatTime(d) { return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
+function renderAll() { renderHistorique(); renderStats(); }
+
+// ── Init ──
+document.getElementById('f-date').value = todayISO();
+checkToken();
+if (getToken()) { loadFromGitHub(); } else { loadLocal(); renderAll(); }
+</script>
+</body>
+</html>
