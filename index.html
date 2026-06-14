@@ -34,7 +34,6 @@
 
     .main { max-width: 760px; margin: 0 auto; padding: 1.25rem 1rem 4rem; }
 
-    /* Token banner */
     #token-banner { background: var(--warning-bg); border: 1px solid rgba(122,79,0,0.2); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     #token-banner i { color: var(--warning); font-size: 20px; flex-shrink: 0; }
     #token-banner p { font-size: 13px; color: var(--warning); flex: 1; min-width: 200px; }
@@ -43,9 +42,9 @@
     #token-save-btn { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 7px 14px; font-size: 13px; cursor: pointer; white-space: nowrap; }
 
     .tabs { display: flex; gap: 2px; margin-bottom: 1.25rem; background: var(--surface2); padding: 4px; border-radius: var(--radius); }
-    .tab { flex: 1; padding: 8px 10px; border: none; background: none; cursor: pointer; color: var(--text-muted); border-radius: var(--radius-sm); font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s; }
+    .tab { flex: 1; padding: 8px 6px; border: none; background: none; cursor: pointer; color: var(--text-muted); border-radius: var(--radius-sm); font-size: 12px; display: flex; align-items: center; justify-content: center; gap: 4px; transition: all 0.15s; }
     .tab.active { background: var(--surface); color: var(--text); font-weight: 500; box-shadow: var(--shadow); }
-    .tab i { font-size: 16px; }
+    .tab i { font-size: 15px; }
     .section { display: none; }
     .section.active { display: block; }
 
@@ -66,7 +65,7 @@
     .btn-secondary:hover { background: var(--surface2); }
     .btn-sm { padding: 4px 8px; font-size: 12px; border-radius: var(--radius-sm); background: none; border: 1px solid var(--border); cursor: pointer; color: var(--text-muted); display: inline-flex; align-items: center; gap: 4px; }
     .btn-sm:hover { border-color: var(--border-strong); color: var(--text); }
-    .btn-row { display: flex; gap: 8px; margin-top: 4px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
 
     .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; }
     .badge-ok { background: var(--success-bg); color: var(--success); }
@@ -85,7 +84,7 @@
     .filter-row { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
     .filter-row select { flex: 1; min-width: 140px; font-size: 13px; }
     .trajet-list { display: flex; flex-direction: column; gap: 6px; }
-    .trajet-row { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; grid-template-columns: 78px 1fr auto auto 30px; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .trajet-row { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; grid-template-columns: 78px 1fr auto auto 62px; align-items: center; gap: 10px; box-shadow: var(--shadow); }
     .trajet-date { font-size: 13px; font-weight: 500; color: var(--text-muted); }
     .trajet-sens { font-size: 14px; }
     .trajet-train { font-size: 12px; color: var(--text-hint); margin-top: 1px; }
@@ -93,6 +92,19 @@
     .trajet-note { font-size: 11px; color: var(--text-hint); margin-top: 3px; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .empty-state { text-align: center; padding: 3rem 1rem; color: var(--text-hint); }
     .empty-state i { font-size: 40px; display: block; margin-bottom: 10px; }
+
+    /* Config */
+    .train-list { display: flex; flex-direction: column; gap: 6px; }
+    .train-item { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; grid-template-columns: 70px 1fr auto auto 30px; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .train-ligne { font-weight: 600; font-size: 15px; color: var(--accent); }
+    .train-detail { font-size: 13px; color: var(--text-muted); }
+    .train-horaire { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+    .config-sync-row { display: flex; align-items: center; gap: 10px; margin-top: 1rem; flex-wrap: wrap; }
+    .config-sync-status { font-size: 12px; color: var(--text-muted); }
+    .config-sync-status.ok { color: var(--success); }
+    .config-sync-status.error { color: var(--danger); }
+
+    .train-selector-info { background: var(--accent-light); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 13px; color: var(--accent); margin-bottom: 12px; display: none; }
 
     .chart-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .chart-label { font-size: 13px; color: var(--text-muted); width: 100px; flex-shrink: 0; }
@@ -103,16 +115,27 @@
     .notice { font-size: 12px; color: var(--text-muted); padding: 10px 12px; background: var(--accent-light); border-radius: var(--radius-sm); display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; line-height: 1.5; }
     .notice i { flex-shrink: 0; margin-top: 1px; color: var(--accent); }
 
-    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px; border-radius: var(--radius); font-size: 13px; z-index: 100; opacity: 0; transition: opacity 0.2s; pointer-events: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .toast { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 18px; border-radius: var(--radius); font-size: 13px; z-index: 300; opacity: 0; transition: opacity 0.2s; pointer-events: none; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
     .toast.show { opacity: 1; }
     .toast.success { background: var(--success); }
     .toast.error { background: var(--danger); }
 
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; width: 100%; max-width: 520px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); transform: translateY(12px); transition: transform 0.2s; max-height: 90vh; overflow-y: auto; }
+    .modal-overlay.open .modal { transform: translateY(0); }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+    .modal-title { font-size: 15px; font-weight: 600; }
+    .modal-close { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 22px; line-height: 1; padding: 2px; }
+    .modal-close:hover { color: var(--text); }
+
     @media (max-width: 520px) {
       .form-row, .form-row.three { grid-template-columns: 1fr; }
       .metrics { grid-template-columns: 1fr 1fr; }
-      .trajet-row { grid-template-columns: 68px 1fr auto 26px; }
+      .trajet-row { grid-template-columns: 68px 1fr auto 56px; }
       .trajet-horaires { display: none; }
+      .train-item { grid-template-columns: 60px 1fr auto 26px; }
+      .train-item .train-horaire { display: none; }
     }
   </style>
 </head>
@@ -120,7 +143,7 @@
 
 <header>
   <div class="header-left">
-    <i class="ti ti-train" aria-hidden="true"></i>
+    <i class="ti ti-train"></i>
     <div>
       <div class="header-title">Journal de trajets</div>
       <div class="header-sub">Saint-Quentin ↔ Paris</div>
@@ -128,8 +151,8 @@
   </div>
   <div class="header-right">
     <span id="sync-status">—</span>
-    <button id="sync-btn" onclick="syncToGitHub()" title="Sauvegarder sur GitHub">
-      <i class="ti ti-brand-github" aria-hidden="true"></i> Sauvegarder
+    <button id="sync-btn" onclick="syncData()" title="Sauvegarder sur GitHub">
+      <i class="ti ti-brand-github"></i> Sauvegarder
     </button>
   </div>
 </header>
@@ -139,8 +162,8 @@
 <main class="main">
 
   <div id="token-banner">
-    <i class="ti ti-key" aria-hidden="true"></i>
-    <p><strong>Token GitHub requis</strong> pour synchroniser vos données. Il sera stocké uniquement dans ce navigateur.</p>
+    <i class="ti ti-key"></i>
+    <p><strong>Token GitHub requis</strong> pour synchroniser vos données. Stocké uniquement dans ce navigateur.</p>
     <div id="token-input-wrap">
       <input type="password" id="token-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
       <button id="token-save-btn" onclick="saveToken()">Enregistrer</button>
@@ -150,10 +173,11 @@
   <div class="tabs" role="tablist">
     <button class="tab active" role="tab" onclick="switchTab('ajouter')"><i class="ti ti-plus"></i> Ajouter</button>
     <button class="tab" role="tab" onclick="switchTab('historique')"><i class="ti ti-list"></i> Historique</button>
-    <button class="tab" role="tab" onclick="switchTab('stats')"><i class="ti ti-chart-bar"></i> Statistiques</button>
+    <button class="tab" role="tab" onclick="switchTab('stats')"><i class="ti ti-chart-bar"></i> Stats</button>
+    <button class="tab" role="tab" onclick="switchTab('config')"><i class="ti ti-settings"></i> Config</button>
   </div>
 
-  <!-- Ajouter -->
+  <!-- ── Ajouter ── -->
   <div id="tab-ajouter" class="section active" role="tabpanel">
     <div class="card">
       <div class="card-title">Nouveau trajet</div>
@@ -163,27 +187,13 @@
           <input type="date" id="f-date" />
         </div>
         <div class="form-group">
-          <label for="f-sens">Sens</label>
-          <select id="f-sens">
-            <option value="SQ→Paris">Saint-Quentin → Paris</option>
-            <option value="Paris→SQ">Paris → Saint-Quentin</option>
+          <label for="f-train-sel">Train</label>
+          <select id="f-train-sel" onchange="onTrainSelect('f')">
+            <option value="">— Sélectionner un train —</option>
           </select>
         </div>
       </div>
-      <div class="form-row three">
-        <div class="form-group">
-          <label for="f-train">N° train</label>
-          <input type="text" id="f-train" placeholder="ex : 7614" />
-        </div>
-        <div class="form-group">
-          <label for="f-dep">Départ prévu</label>
-          <input type="time" id="f-dep" />
-        </div>
-        <div class="form-group">
-          <label for="f-arr">Arrivée prévue</label>
-          <input type="time" id="f-arr" />
-        </div>
-      </div>
+      <div id="f-train-info" class="train-selector-info"></div>
       <div class="form-row">
         <div class="form-group">
           <label for="f-statut">Statut</label>
@@ -204,19 +214,17 @@
         <textarea id="f-notes" placeholder="ex : Incident de signalisation, train bondé…"></textarea>
       </div>
       <div class="btn-row">
-        <button class="btn-primary" id="btn-save" onclick="ajouterTrajet()">
-          <i class="ti ti-device-floppy"></i> Enregistrer
-        </button>
+        <button class="btn-primary" id="btn-save" onclick="ajouterTrajet()"><i class="ti ti-device-floppy"></i> Enregistrer</button>
         <button class="btn-secondary" onclick="resetForm()">Effacer</button>
       </div>
       <div class="notice">
         <i class="ti ti-info-circle"></i>
-        <span>Les trajets sont sauvegardés localement dans ce navigateur. Cliquez sur <strong>Sauvegarder</strong> (en haut) pour pousser les données sur GitHub.</span>
+        <span>Sauvegarde locale automatique. Cliquez sur <strong>Sauvegarder</strong> en haut pour pousser sur GitHub.</span>
       </div>
     </div>
   </div>
 
-  <!-- Historique -->
+  <!-- ── Historique ── -->
   <div id="tab-historique" class="section" role="tabpanel">
     <div class="filter-row">
       <select id="filter-sens" onchange="renderHistorique()">
@@ -236,7 +244,7 @@
     <div id="historique-list"></div>
   </div>
 
-  <!-- Stats -->
+  <!-- ── Stats ── -->
   <div id="tab-stats" class="section" role="tabpanel">
     <div class="metrics" id="metrics-grid"></div>
     <div class="card">
@@ -249,179 +257,406 @@
     </div>
   </div>
 
+  <!-- ── Configuration ── -->
+  <div id="tab-config" class="section" role="tabpanel">
+    <div class="card">
+      <div class="card-title">Ajouter un train</div>
+      <div class="form-row three">
+        <div class="form-group">
+          <label for="c-ligne">Ligne</label>
+          <input type="text" id="c-ligne" placeholder="ex : K13" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label for="c-dep">Départ</label>
+          <input type="time" id="c-dep" />
+        </div>
+        <div class="form-group">
+          <label for="c-arr">Arrivée</label>
+          <input type="time" id="c-arr" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="c-sens">Sens</label>
+          <select id="c-sens">
+            <option value="SQ→Paris">Saint-Quentin → Paris</option>
+            <option value="Paris→SQ">Paris → Saint-Quentin</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="c-label">Libellé (optionnel)</label>
+          <input type="text" id="c-label" placeholder="ex : train du matin" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="ajouterTrain()"><i class="ti ti-plus"></i> Ajouter</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Mes trains</div>
+      <div id="trains-list"></div>
+      <div class="config-sync-row">
+        <button class="btn-secondary" onclick="syncConfig()" id="config-sync-btn"><i class="ti ti-brand-github"></i> Sauvegarder la config sur GitHub</button>
+        <span class="config-sync-status" id="config-sync-status"></span>
+      </div>
+    </div>
+  </div>
+
 </main>
 
+<!-- ── Modale édition ── -->
+<div class="modal-overlay" id="edit-modal" onclick="closeModal(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <span class="modal-title">Modifier le trajet</span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="e-date">Date</label>
+        <input type="date" id="e-date" />
+      </div>
+      <div class="form-group">
+        <label for="e-train-sel">Train</label>
+        <select id="e-train-sel" onchange="onTrainSelect('e')">
+          <option value="">— Sélectionner —</option>
+          <option value="__manuel__">Saisie manuelle</option>
+        </select>
+      </div>
+    </div>
+    <div id="e-train-info" class="train-selector-info"></div>
+    <div id="e-manual-fields" style="display:none;">
+      <div class="form-row three">
+        <div class="form-group">
+          <label for="e-train">Ligne</label>
+          <input type="text" id="e-train" placeholder="ex : K13" />
+        </div>
+        <div class="form-group">
+          <label for="e-dep">Départ</label>
+          <input type="time" id="e-dep" />
+        </div>
+        <div class="form-group">
+          <label for="e-arr">Arrivée</label>
+          <input type="time" id="e-arr" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="e-sens">Sens</label>
+        <select id="e-sens">
+          <option value="SQ→Paris">Saint-Quentin → Paris</option>
+          <option value="Paris→SQ">Paris → Saint-Quentin</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="e-statut">Statut</label>
+        <select id="e-statut" onchange="onEditStatutChange()">
+          <option value="ok">À l'heure</option>
+          <option value="retard">Retard</option>
+          <option value="incident">Incident</option>
+          <option value="annule">Annulé</option>
+        </select>
+      </div>
+      <div class="form-group" id="e-retard-group" style="display:none;">
+        <label for="e-retard">Retard (minutes)</label>
+        <input type="number" id="e-retard" min="1" />
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:16px;">
+      <label for="e-notes">Notes / motif</label>
+      <textarea id="e-notes"></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="sauvegarderModif()"><i class="ti ti-check"></i> Enregistrer</button>
+      <button class="btn-secondary" onclick="closeModal()">Annuler</button>
+    </div>
+  </div>
+</div>
+
 <script>
-// ── Config ──
-const GITHUB_OWNER      = 'pserent';
-const GITHUB_REPO       = 'journal-train';       // dépôt public (app)
-const GITHUB_DATA_REPO  = 'journal-train-data';  // dépôt privé (données)
-const GITHUB_FILE       = 'data.json';
-const GITHUB_BRANCH = 'main';
-const LS_DATA_KEY  = 'trajets_v2';
-const LS_TOKEN_KEY = 'gh_token';
-const LS_SHA_KEY   = 'gh_sha';
+// ── Config GitHub ──
+const GITHUB_OWNER     = 'pserent';
+const GITHUB_REPO      = 'journal-train';
+const GITHUB_DATA_REPO = 'journal-train-data';
+const GITHUB_BRANCH    = 'main';
+const FILE_DATA        = 'data.json';
+const FILE_CONFIG      = 'config.json';
+const LS_DATA          = 'trajets_v2';
+const LS_TRAINS        = 'trains_config';
+const LS_TOKEN         = 'gh_token';
+const LS_SHA_DATA      = 'gh_sha_data';
+const LS_SHA_CONFIG    = 'gh_sha_config';
 
 const STATUT_LABELS = { ok: 'À l\'heure', retard: 'Retard', incident: 'Incident', annule: 'Annulé' };
 const JOURS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
 
 let trajets = [];
-let ghSha = null; // SHA du fichier sur GitHub (requis pour les mises à jour)
-
-// ── Token ──
-function getToken() { return localStorage.getItem(LS_TOKEN_KEY) || ''; }
-
-function saveToken() {
-  const t = document.getElementById('token-input').value.trim();
-  if (!t.startsWith('ghp_') && !t.startsWith('github_pat_')) {
-    showToast('Format de token invalide', 'error'); return;
-  }
-  localStorage.setItem(LS_TOKEN_KEY, t);
-  document.getElementById('token-banner').style.display = 'none';
-  showToast('Token enregistré', 'success');
-  loadFromGitHub();
-}
-
-function checkToken() {
-  if (getToken()) {
-    document.getElementById('token-banner').style.display = 'none';
-  }
-}
+let trains  = [];
+let ghShaData   = null;
+let ghShaConfig = null;
 
 // ── GitHub API ──
-async function ghFetch(method, body) {
+function getToken() { return localStorage.getItem(LS_TOKEN) || ''; }
+
+async function ghFetch(method, file, body) {
   const token = getToken();
   if (!token) return null;
-  const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_DATA_REPO}/contents/${GITHUB_FILE}`;
+  const url = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_DATA_REPO}/contents/${file}`;
   const opts = {
     method,
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      'Content-Type': 'application/json'
-    }
+    headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' }
   };
   if (body) opts.body = JSON.stringify(body);
   const res = await fetch(url, opts);
-  if (!res.ok) throw new Error(`GitHub ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new Error(`GitHub ${res.status}`);
   return res.json();
 }
 
-async function loadFromGitHub() {
-  setSyncStatus('Chargement…');
-  try {
-    const data = await ghFetch('GET');
-    if (!data) { loadLocal(); renderAll(); return; }
-    ghSha = data.sha;
-    localStorage.setItem(LS_SHA_KEY, ghSha);
-    const content = atob(data.content.replace(/\n/g, ''));
-    trajets = JSON.parse(content || '[]');
-    saveLocal();
-    setSyncStatus('Synchronisé · ' + formatTime(new Date()));
-    renderAll();
-  } catch(e) {
-    loadLocal();
-    setSyncStatus('Hors ligne');
-    renderAll();
-  }
+async function ghRead(file) {
+  const data = await ghFetch('GET', file);
+  if (!data) return { content: null, sha: null };
+  const content = JSON.parse(atob(data.content.replace(/\n/g, '')) || '[]');
+  return { content, sha: data.sha };
 }
 
-async function syncToGitHub() {
-  const token = getToken();
-  if (!token) {
-    document.getElementById('token-banner').style.display = 'flex';
-    showToast('Entrez d\'abord votre token GitHub', 'error');
-    return;
+async function ghWrite(file, content, sha, message) {
+  const body = {
+    message,
+    content: btoa(unescape(encodeURIComponent(JSON.stringify(content, null, 2)))),
+    branch: GITHUB_BRANCH
+  };
+  if (sha) body.sha = sha;
+  const res = await ghFetch('PUT', file, body);
+  return res.content.sha;
+}
+
+// ── Chargement initial ──
+async function loadAll() {
+  setSyncStatus('Chargement…');
+  try {
+    // Charger config.json
+    const cfg = await ghRead(FILE_CONFIG);
+    if (cfg.content) {
+      trains = Array.isArray(cfg.content) ? cfg.content : [];
+      ghShaConfig = cfg.sha;
+      localStorage.setItem(LS_SHA_CONFIG, cfg.sha);
+      saveTrainsLocal();
+    } else {
+      loadTrainsLocal();
+    }
+
+    // Charger data.json
+    const dat = await ghRead(FILE_DATA);
+    if (dat.content) {
+      trajets = Array.isArray(dat.content) ? dat.content : [];
+      ghShaData = dat.sha;
+      localStorage.setItem(LS_SHA_DATA, dat.sha);
+      saveDataLocal();
+    } else {
+      loadDataLocal();
+    }
+
+    setSyncStatus('Synchronisé · ' + formatTime(new Date()));
+  } catch(e) {
+    loadTrainsLocal();
+    loadDataLocal();
+    setSyncStatus('Hors ligne');
   }
+  populateTrainSelects();
+  renderAll();
+}
+
+// ── Sauvegarde données (bouton header) ──
+async function syncData() {
+  if (!getToken()) { document.getElementById('token-banner').style.display='flex'; showToast('Entrez d\'abord votre token GitHub','error'); return; }
   const btn = document.getElementById('sync-btn');
   btn.disabled = true;
   setSyncStatus('Sauvegarde…');
   try {
-    const sha = ghSha || localStorage.getItem(LS_SHA_KEY) || undefined;
-    const content = btoa(unescape(encodeURIComponent(JSON.stringify(trajets, null, 2))));
-    const body = {
-      message: `Mise à jour trajets – ${new Date().toLocaleDateString('fr-FR')}`,
-      content,
-      branch: GITHUB_BRANCH
-    };
-    if (sha) body.sha = sha;
-    const res = await ghFetch('PUT', body);
-    ghSha = res.content.sha;
-    localStorage.setItem(LS_SHA_KEY, ghSha);
+    const sha = ghShaData || localStorage.getItem(LS_SHA_DATA) || undefined;
+    ghShaData = await ghWrite(FILE_DATA, trajets, sha, `Trajets – ${new Date().toLocaleDateString('fr-FR')}`);
+    localStorage.setItem(LS_SHA_DATA, ghShaData);
     setSyncStatus('Synchronisé · ' + formatTime(new Date()));
-    showToast('Données sauvegardées sur GitHub ✓', 'success');
+    showToast('Données sauvegardées ✓', 'success');
   } catch(e) {
-    setSyncStatus('Erreur de sauvegarde');
+    setSyncStatus('Erreur');
     showToast('Erreur : ' + e.message, 'error');
   }
   btn.disabled = false;
 }
 
+// ── Sauvegarde config (bouton onglet Config) ──
+async function syncConfig() {
+  if (!getToken()) { document.getElementById('token-banner').style.display='flex'; showToast('Entrez d\'abord votre token GitHub','error'); return; }
+  const btn = document.getElementById('config-sync-btn');
+  const status = document.getElementById('config-sync-status');
+  btn.disabled = true;
+  status.className = 'config-sync-status';
+  status.textContent = 'Sauvegarde…';
+  try {
+    const sha = ghShaConfig || localStorage.getItem(LS_SHA_CONFIG) || undefined;
+    ghShaConfig = await ghWrite(FILE_CONFIG, trains, sha, `Config trains – ${new Date().toLocaleDateString('fr-FR')}`);
+    localStorage.setItem(LS_SHA_CONFIG, ghShaConfig);
+    status.className = 'config-sync-status ok';
+    status.textContent = 'Sauvegardé ✓ · ' + formatTime(new Date());
+    showToast('Configuration sauvegardée ✓', 'success');
+  } catch(e) {
+    status.className = 'config-sync-status error';
+    status.textContent = 'Erreur : ' + e.message;
+  }
+  btn.disabled = false;
+}
+
 // ── Local storage ──
-function saveLocal() { try { localStorage.setItem(LS_DATA_KEY, JSON.stringify(trajets)); } catch(e) {} }
-function loadLocal() { try { trajets = JSON.parse(localStorage.getItem(LS_DATA_KEY) || '[]'); } catch(e) { trajets = []; } }
+function saveDataLocal()   { try { localStorage.setItem(LS_DATA,   JSON.stringify(trajets)); } catch(e) {} }
+function loadDataLocal()   { try { trajets = JSON.parse(localStorage.getItem(LS_DATA)   || '[]'); } catch(e) { trajets = []; } }
+function saveTrainsLocal() { try { localStorage.setItem(LS_TRAINS, JSON.stringify(trains));  } catch(e) {} }
+function loadTrainsLocal() { try { trains  = JSON.parse(localStorage.getItem(LS_TRAINS)  || '[]'); } catch(e) { trains  = []; } }
 
-// ── UI helpers ──
-function setSyncStatus(msg) { document.getElementById('sync-status').textContent = msg; }
-
-function showToast(msg, type = '') {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.className = 'toast show ' + type;
-  clearTimeout(el._t);
-  el._t = setTimeout(() => { el.className = 'toast'; }, 3000);
+// ── Token ──
+function saveToken() {
+  const t = document.getElementById('token-input').value.trim();
+  if (!t.startsWith('ghp_') && !t.startsWith('github_pat_')) { showToast('Format de token invalide','error'); return; }
+  localStorage.setItem(LS_TOKEN, t);
+  document.getElementById('token-banner').style.display = 'none';
+  showToast('Token enregistré','success');
+  loadAll();
+}
+function checkToken() {
+  if (getToken()) document.getElementById('token-banner').style.display = 'none';
 }
 
 // ── Navigation ──
 function switchTab(tab) {
-  document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', ['ajouter','historique','stats'][i] === tab));
+  const names = ['ajouter','historique','stats','config'];
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', names[i] === tab));
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
   if (tab === 'historique') renderHistorique();
-  if (tab === 'stats') renderStats();
+  if (tab === 'stats')      renderStats();
+  if (tab === 'config')     renderTrains();
 }
 
-// ── Formulaire ──
+// ── Trains configurés ──
+function trainLabel(t) {
+  const lbl = t.label ? ` — ${t.label}` : '';
+  return `${t.ligne} · ${t.sens} · ${t.dep}→${t.arr}${lbl}`;
+}
+
+function populateTrainSelects() {
+  const opts = trains.length
+    ? trains.map((t,i) => `<option value="${i}">${trainLabel(t)}</option>`).join('')
+    : '';
+  document.getElementById('f-train-sel').innerHTML =
+    `<option value="">— Sélectionner un train —</option>${opts}`;
+  document.getElementById('e-train-sel').innerHTML =
+    `<option value="">— Sélectionner un train —</option>${opts}<option value="__manuel__">Saisie manuelle</option>`;
+}
+
+function onTrainSelect(prefix) {
+  const idx  = document.getElementById(`${prefix}-train-sel`).value;
+  const info = document.getElementById(`${prefix}-train-info`);
+  const manual = prefix === 'e' ? document.getElementById('e-manual-fields') : null;
+
+  if (idx === '__manuel__') {
+    if (manual) manual.style.display = 'block';
+    info.style.display = 'none';
+    return;
+  }
+  if (manual) manual.style.display = 'none';
+
+  if (idx === '' || !trains[idx]) { info.style.display = 'none'; return; }
+  const t = trains[idx];
+  info.style.display = 'block';
+  info.textContent = `Ligne ${t.ligne} · ${t.sens} · Départ ${t.dep} · Arrivée ${t.arr}${t.label?' · '+t.label:''}`;
+}
+
+function ajouterTrain() {
+  const ligne = document.getElementById('c-ligne').value.trim().toUpperCase();
+  const dep   = document.getElementById('c-dep').value;
+  const arr   = document.getElementById('c-arr').value;
+  const sens  = document.getElementById('c-sens').value;
+  const label = document.getElementById('c-label').value.trim();
+  if (!ligne || !dep || !arr) { showToast('Ligne, départ et arrivée sont requis','error'); return; }
+  trains.push({ id: Date.now(), ligne, dep, arr, sens, label });
+  saveTrainsLocal();
+  ['c-ligne','c-dep','c-arr','c-label'].forEach(id => { document.getElementById(id).value=''; });
+  renderTrains();
+  populateTrainSelects();
+  showToast('Train ajouté — pensez à sauvegarder la config sur GitHub','success');
+}
+
+function supprimerTrain(id) {
+  if (!confirm('Supprimer ce train ?')) return;
+  trains = trains.filter(t => t.id !== id);
+  saveTrainsLocal();
+  renderTrains();
+  populateTrainSelects();
+  showToast('Train supprimé — pensez à sauvegarder la config');
+}
+
+function renderTrains() {
+  const el = document.getElementById('trains-list');
+  if (!trains.length) {
+    el.innerHTML = '<div class="empty-state" style="padding:1.5rem 1rem"><i class="ti ti-train" style="font-size:28px;display:block;margin-bottom:8px"></i><p style="font-size:13px">Aucun train configuré</p></div>';
+    return;
+  }
+  el.innerHTML = '<div class="train-list">' + trains.map(t => `
+    <div class="train-item">
+      <span class="train-ligne">${t.ligne}</span>
+      <span class="train-detail">${t.sens}${t.label?' · '+t.label:''}</span>
+      <span class="train-horaire">${t.dep}→${t.arr}</span>
+      <button class="btn-sm" onclick="supprimerTrain(${t.id})" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+    </div>`).join('') + '</div>';
+}
+
+// ── Formulaire Ajouter ──
 function onStatutChange() {
-  document.getElementById('retard-group').style.display = document.getElementById('f-statut').value === 'retard' ? 'flex' : 'none';
+  document.getElementById('retard-group').style.display =
+    document.getElementById('f-statut').value === 'retard' ? 'flex' : 'none';
 }
 
 function resetForm() {
-  ['f-train','f-notes','f-retard'].forEach(id => { document.getElementById(id).value = ''; });
+  document.getElementById('f-train-sel').value = '';
+  document.getElementById('f-train-info').style.display = 'none';
   document.getElementById('f-statut').value = 'ok';
   document.getElementById('retard-group').style.display = 'none';
+  document.getElementById('f-retard').value = '';
+  document.getElementById('f-notes').value = '';
   document.getElementById('f-date').value = todayISO();
 }
 
 function ajouterTrajet() {
   const date = document.getElementById('f-date').value;
-  if (!date) { showToast('Veuillez sélectionner une date', 'error'); return; }
+  if (!date) { showToast('Veuillez sélectionner une date','error'); return; }
+  const trainIdx = document.getElementById('f-train-sel').value;
+  if (trainIdx === '') { showToast('Veuillez sélectionner un train','error'); return; }
+  const tr = trains[trainIdx];
   const statut = document.getElementById('f-statut').value;
-  const trajet = {
+  trajets.unshift({
     id: Date.now(), date,
-    sens: document.getElementById('f-sens').value,
-    train: document.getElementById('f-train').value.trim(),
-    dep: document.getElementById('f-dep').value,
-    arr: document.getElementById('f-arr').value,
+    sens: tr.sens, train: tr.ligne, dep: tr.dep, arr: tr.arr, trainId: tr.id,
     statut,
-    retard: statut === 'retard' ? (parseInt(document.getElementById('f-retard').value) || 0) : 0,
+    retard: statut === 'retard' ? (parseInt(document.getElementById('f-retard').value)||0) : 0,
     notes: document.getElementById('f-notes').value.trim()
-  };
-  trajets.unshift(trajet);
-  saveLocal();
+  });
+  saveDataLocal();
   resetForm();
   const btn = document.getElementById('btn-save');
   btn.innerHTML = '<i class="ti ti-check"></i> Enregistré !';
   btn.style.background = '#1a6640';
   showToast('Trajet ajouté');
-  setTimeout(() => { btn.innerHTML = '<i class="ti ti-device-floppy"></i> Enregistrer'; btn.style.background = ''; }, 2000);
+  setTimeout(() => { btn.innerHTML='<i class="ti ti-device-floppy"></i> Enregistrer'; btn.style.background=''; }, 2000);
 }
 
 // ── Historique ──
 function renderHistorique() {
-  const fs = document.getElementById('filter-sens').value;
+  const fs  = document.getElementById('filter-sens').value;
   const fst = document.getElementById('filter-statut').value;
-  const filtered = trajets.filter(t => (!fs || t.sens === fs) && (!fst || t.statut === fst))
+  const filtered = trajets
+    .filter(t => (!fs||t.sens===fs) && (!fst||t.statut===fst))
     .sort((a,b) => b.date.localeCompare(a.date));
   const el = document.getElementById('historique-list');
   if (!filtered.length) {
@@ -429,15 +664,18 @@ function renderHistorique() {
     return;
   }
   el.innerHTML = '<div class="trajet-list">' + filtered.map(t => {
-    const badge = `<span class="badge badge-${t.statut}">${STATUT_LABELS[t.statut]}${t.statut==='retard'&&t.retard?' +'+t.retard+' min':''}</span>`;
-    const note = t.notes ? `<div class="trajet-note" title="${t.notes}">${t.notes}</div>` : '';
-    const horaires = (t.dep && t.arr) ? `${t.dep}→${t.arr}` : t.dep || t.arr || '—';
+    const badge    = `<span class="badge badge-${t.statut}">${STATUT_LABELS[t.statut]}${t.statut==='retard'&&t.retard?' +'+t.retard+' min':''}</span>`;
+    const note     = t.notes ? `<div class="trajet-note" title="${t.notes}">${t.notes}</div>` : '';
+    const horaires = (t.dep&&t.arr) ? `${t.dep}→${t.arr}` : '—';
     return `<div class="trajet-row">
       <span class="trajet-date">${formatDate(t.date)}</span>
-      <span><div class="trajet-sens">${t.sens}</div><div class="trajet-train">${t.train?'#'+t.train:''}</div></span>
+      <span><div class="trajet-sens">${t.sens}</div><div class="trajet-train">${t.train||''}</div></span>
       <span class="trajet-horaires">${horaires}</span>
       <span>${badge}${note}</span>
-      <button class="btn-sm" onclick="supprimerTrajet(${t.id})" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+      <span style="display:flex;gap:4px;">
+        <button class="btn-sm" onclick="ouvrirModif(${t.id})" aria-label="Modifier"><i class="ti ti-pencil"></i></button>
+        <button class="btn-sm" onclick="supprimerTrajet(${t.id})" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+      </span>
     </div>`;
   }).join('') + '</div>';
 }
@@ -445,73 +683,133 @@ function renderHistorique() {
 function supprimerTrajet(id) {
   if (!confirm('Supprimer ce trajet ?')) return;
   trajets = trajets.filter(t => t.id !== id);
-  saveLocal();
+  saveDataLocal();
   renderHistorique();
   renderStats();
   showToast('Trajet supprimé');
 }
 
+// ── Édition ──
+let editId = null;
+
+function ouvrirModif(id) {
+  const t = trajets.find(t => t.id === id);
+  if (!t) return;
+  editId = id;
+  document.getElementById('e-date').value   = t.date;
+  document.getElementById('e-statut').value = t.statut;
+  document.getElementById('e-retard').value = t.retard || '';
+  document.getElementById('e-notes').value  = t.notes  || '';
+
+  const trainIdx = trains.findIndex(tr => tr.id === t.trainId || (tr.ligne===t.train && tr.dep===t.dep && tr.arr===t.arr));
+  const sel    = document.getElementById('e-train-sel');
+  const info   = document.getElementById('e-train-info');
+  const manual = document.getElementById('e-manual-fields');
+
+  if (trainIdx >= 0) {
+    sel.value = trainIdx;
+    manual.style.display = 'none';
+    info.style.display = 'block';
+    const tr = trains[trainIdx];
+    info.textContent = `Ligne ${tr.ligne} · ${tr.sens} · Départ ${tr.dep} · Arrivée ${tr.arr}${tr.label?' · '+tr.label:''}`;
+  } else {
+    sel.value = '__manuel__';
+    manual.style.display = 'block';
+    info.style.display = 'none';
+    document.getElementById('e-train').value = t.train || '';
+    document.getElementById('e-dep').value   = t.dep   || '';
+    document.getElementById('e-arr').value   = t.arr   || '';
+    document.getElementById('e-sens').value  = t.sens  || 'SQ→Paris';
+  }
+  onEditStatutChange();
+  document.getElementById('edit-modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('edit-modal')) return;
+  document.getElementById('edit-modal').classList.remove('open');
+  editId = null;
+}
+
+function onEditStatutChange() {
+  document.getElementById('e-retard-group').style.display =
+    document.getElementById('e-statut').value === 'retard' ? 'flex' : 'none';
+}
+
+function sauvegarderModif() {
+  if (!editId) return;
+  const idx = trajets.findIndex(t => t.id === editId);
+  if (idx === -1) return;
+  const statut   = document.getElementById('e-statut').value;
+  const trainIdx = document.getElementById('e-train-sel').value;
+  let ligne, dep, arr, sens, trainId;
+  if (trainIdx === '__manuel__' || trainIdx === '') {
+    ligne=document.getElementById('e-train').value.trim(); dep=document.getElementById('e-dep').value;
+    arr=document.getElementById('e-arr').value; sens=document.getElementById('e-sens').value; trainId=null;
+  } else {
+    const tr=trains[trainIdx]; ligne=tr.ligne; dep=tr.dep; arr=tr.arr; sens=tr.sens; trainId=tr.id;
+  }
+  trajets[idx] = { ...trajets[idx], date:document.getElementById('e-date').value, sens, train:ligne, dep, arr, trainId, statut,
+    retard: statut==='retard'?(parseInt(document.getElementById('e-retard').value)||0):0,
+    notes: document.getElementById('e-notes').value.trim() };
+  saveDataLocal();
+  document.getElementById('edit-modal').classList.remove('open');
+  editId = null;
+  renderHistorique();
+  renderStats();
+  showToast('Trajet modifié','success');
+}
+
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+
 // ── Stats ──
 function renderStats() {
-  const total = trajets.length;
-  const ok = trajets.filter(t => t.statut === 'ok').length;
-  const retards = trajets.filter(t => t.statut === 'retard');
-  const pct = total > 0 ? Math.round(ok / total * 100) : 0;
-  const avgRetard = retards.length ? Math.round(retards.reduce((s,t) => s+t.retard,0)/retards.length) : 0;
-  document.getElementById('metrics-grid').innerHTML = `
+  const total=trajets.length, ok=trajets.filter(t=>t.statut==='ok').length;
+  const retards=trajets.filter(t=>t.statut==='retard');
+  const pct=total>0?Math.round(ok/total*100):0;
+  const avg=retards.length?Math.round(retards.reduce((s,t)=>s+t.retard,0)/retards.length):0;
+  document.getElementById('metrics-grid').innerHTML=`
     <div class="metric"><div class="metric-label">Trajets</div><div class="metric-value">${total}</div></div>
     <div class="metric"><div class="metric-label">Ponctualité</div><div class="metric-value ${pct>=80?'green':pct>=60?'amber':'red'}">${pct}%</div></div>
     <div class="metric"><div class="metric-label">Retards</div><div class="metric-value red">${retards.length}</div></div>
-    <div class="metric"><div class="metric-label">Retard moyen</div><div class="metric-value amber">${avgRetard?avgRetard+' min':'—'}</div></div>`;
+    <div class="metric"><div class="metric-label">Retard moyen</div><div class="metric-value amber">${avg?avg+' min':'—'}</div></div>`;
 
-  const statuts = ['ok','retard','incident','annule'];
-  const colors = ['#1a6640','#7a4f00','#8b1f1f','#5a5a56'];
-  const counts = statuts.map(s => trajets.filter(t => t.statut===s).length);
-  const maxC = Math.max(...counts, 1);
-  document.getElementById('chart-statuts').innerHTML = statuts.map((s,i) => `
-    <div class="chart-row">
-      <span class="chart-label">${STATUT_LABELS[s]}</span>
-      <div class="chart-bar-bg"><div class="chart-bar" style="width:${Math.round(counts[i]/maxC*100)}%;background:${colors[i]};opacity:0.75;"></div></div>
-      <span class="chart-count">${counts[i]}</span>
-    </div>`).join('');
+  const statuts=['ok','retard','incident','annule'], colors=['#1a6640','#7a4f00','#8b1f1f','#5a5a56'];
+  const counts=statuts.map(s=>trajets.filter(t=>t.statut===s).length), maxC=Math.max(...counts,1);
+  document.getElementById('chart-statuts').innerHTML=statuts.map((s,i)=>`
+    <div class="chart-row"><span class="chart-label">${STATUT_LABELS[s]}</span>
+    <div class="chart-bar-bg"><div class="chart-bar" style="width:${Math.round(counts[i]/maxC*100)}%;background:${colors[i]};opacity:0.75;"></div></div>
+    <span class="chart-count">${counts[i]}</span></div>`).join('');
 
-  const jCount = Array(7).fill(0), jPerturb = Array(7).fill(0);
-  trajets.forEach(t => {
-    if (!t.date) return;
-    const j = new Date(t.date+'T12:00:00').getDay();
-    jCount[j]++;
-    if (t.statut==='retard'||t.statut==='incident') jPerturb[j]++;
-  });
-  const maxJ = Math.max(...jPerturb, 1);
-  document.getElementById('chart-jours').innerHTML = JOURS.map((j,i) => `
-    <div class="chart-row">
-      <span class="chart-label">${j}</span>
-      <div class="chart-bar-bg"><div class="chart-bar" style="width:${Math.round(jPerturb[i]/maxJ*100)}%;background:#8b1f1f;opacity:0.7;"></div></div>
-      <span class="chart-count" style="color:var(--text-hint)">${jPerturb[i]}/${jCount[i]}</span>
-    </div>`).join('');
+  const jC=Array(7).fill(0),jP=Array(7).fill(0);
+  trajets.forEach(t=>{ if(!t.date)return; const j=new Date(t.date+'T12:00:00').getDay(); jC[j]++; if(t.statut==='retard'||t.statut==='incident')jP[j]++; });
+  const maxJ=Math.max(...jP,1);
+  document.getElementById('chart-jours').innerHTML=JOURS.map((j,i)=>`
+    <div class="chart-row"><span class="chart-label">${j}</span>
+    <div class="chart-bar-bg"><div class="chart-bar" style="width:${Math.round(jP[i]/maxJ*100)}%;background:#8b1f1f;opacity:0.7;"></div></div>
+    <span class="chart-count" style="color:var(--text-hint)">${jP[i]}/${jC[i]}</span></div>`).join('');
 }
 
 // ── Export CSV ──
 function exportCSV() {
-  const headers = ['Date','Sens','Train','Départ','Arrivée','Statut','Retard (min)','Notes'];
-  const rows = trajets.map(t => [t.date, t.sens, t.train||'', t.dep||'', t.arr||'', STATUT_LABELS[t.statut], t.retard||0, (t.notes||'').replace(/,/g,' ')]);
-  const csv = [headers,...rows].map(r=>r.join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
-  a.download = 'trajets_train.csv';
-  a.click();
+  const h=['Date','Sens','Ligne','Départ','Arrivée','Statut','Retard (min)','Notes'];
+  const r=trajets.map(t=>[t.date,t.sens,t.train||'',t.dep||'',t.arr||'',STATUT_LABELS[t.statut],t.retard||0,(t.notes||'').replace(/,/g,' ')]);
+  const csv=[h,...r].map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv); a.download='trajets_train.csv'; a.click();
 }
 
 // ── Utilitaires ──
 function todayISO() { return new Date().toISOString().slice(0,10); }
-function formatDate(d) { if(!d) return '—'; const [y,m,j]=d.split('-'); return `${j}/${m}/${y.slice(2)}`; }
+function formatDate(d) { if(!d)return'—'; const[y,m,j]=d.split('-'); return`${j}/${m}/${y.slice(2)}`; }
 function formatTime(d) { return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
-function renderAll() { renderHistorique(); renderStats(); }
+function setSyncStatus(m) { document.getElementById('sync-status').textContent=m; }
+function showToast(msg,type='') { const el=document.getElementById('toast'); el.textContent=msg; el.className='toast show '+type; clearTimeout(el._t); el._t=setTimeout(()=>{el.className='toast';},3500); }
+function renderAll() { renderHistorique(); renderStats(); renderTrains(); }
 
 // ── Init ──
 document.getElementById('f-date').value = todayISO();
 checkToken();
-if (getToken()) { loadFromGitHub(); } else { loadLocal(); renderAll(); }
+if (getToken()) { loadAll(); } else { loadTrainsLocal(); loadDataLocal(); populateTrainSelects(); renderAll(); }
 </script>
 </body>
 </html>
