@@ -95,7 +95,7 @@
 
     /* Config */
     .train-list { display: flex; flex-direction: column; gap: 6px; }
-    .train-item { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; grid-template-columns: 70px 1fr auto auto 30px; align-items: center; gap: 10px; box-shadow: var(--shadow); }
+    .train-item { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; display: grid; grid-template-columns: 70px 1fr auto auto 62px; align-items: center; gap: 10px; box-shadow: var(--shadow); }
     .train-ligne { font-weight: 600; font-size: 15px; color: var(--accent); }
     .train-detail { font-size: 13px; color: var(--text-muted); }
     .train-horaire { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
@@ -375,7 +375,46 @@
   </div>
 </div>
 
-<script>
+<!-- ── Modale édition train ── -->
+<div class="modal-overlay" id="edit-train-modal" onclick="closeTrainModal(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <span class="modal-title">Modifier le train</span>
+      <button class="modal-close" onclick="closeTrainModal()">×</button>
+    </div>
+    <div class="form-row three">
+      <div class="form-group">
+        <label for="ct-ligne">Ligne</label>
+        <input type="text" id="ct-ligne" placeholder="ex : K13" maxlength="10" />
+      </div>
+      <div class="form-group">
+        <label for="ct-dep">Départ</label>
+        <input type="time" id="ct-dep" />
+      </div>
+      <div class="form-group">
+        <label for="ct-arr">Arrivée</label>
+        <input type="time" id="ct-arr" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="ct-sens">Sens</label>
+        <select id="ct-sens">
+          <option value="SQ→Paris">Saint-Quentin → Paris</option>
+          <option value="Paris→SQ">Paris → Saint-Quentin</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="ct-label">Libellé (optionnel)</label>
+        <input type="text" id="ct-label" placeholder="ex : train du matin" />
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="sauvegarderModifTrain()"><i class="ti ti-check"></i> Enregistrer</button>
+      <button class="btn-secondary" onclick="closeTrainModal()">Annuler</button>
+    </div>
+  </div>
+</div>
 // ── Config GitHub ──
 const GITHUB_OWNER     = 'pserent';
 const GITHUB_REPO      = 'journal-train';
@@ -608,11 +647,60 @@ function renderTrains() {
       <span class="train-ligne">${t.ligne}</span>
       <span class="train-detail">${t.sens}${t.label?' · '+t.label:''}</span>
       <span class="train-horaire">${t.dep}→${t.arr}</span>
-      <button class="btn-sm" onclick="supprimerTrain(${t.id})" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+      <span style="display:flex;gap:4px;">
+        <button class="btn-sm" onclick="ouvrirModifTrain(${t.id})" aria-label="Modifier"><i class="ti ti-pencil"></i></button>
+        <button class="btn-sm" onclick="supprimerTrain(${t.id})" aria-label="Supprimer"><i class="ti ti-trash"></i></button>
+      </span>
     </div>`).join('') + '</div>';
 }
 
-// ── Formulaire Ajouter ──
+// ── Édition train ──
+let editTrainId = null;
+
+function ouvrirModifTrain(id) {
+  const t = trains.find(t => t.id === id);
+  if (!t) return;
+  editTrainId = id;
+  document.getElementById('ct-ligne').value = t.ligne || '';
+  document.getElementById('ct-dep').value   = t.dep   || '';
+  document.getElementById('ct-arr').value   = t.arr   || '';
+  document.getElementById('ct-sens').value  = t.sens  || 'SQ→Paris';
+  document.getElementById('ct-label').value = t.label || '';
+  document.getElementById('edit-train-modal').classList.add('open');
+}
+
+function closeTrainModal(e) {
+  if (e && e.target !== document.getElementById('edit-train-modal')) return;
+  document.getElementById('edit-train-modal').classList.remove('open');
+  editTrainId = null;
+}
+
+function sauvegarderModifTrain() {
+  if (!editTrainId) return;
+  const idx = trains.findIndex(t => t.id === editTrainId);
+  if (idx === -1) return;
+  const ligne = document.getElementById('ct-ligne').value.trim().toUpperCase();
+  const dep   = document.getElementById('ct-dep').value;
+  const arr   = document.getElementById('ct-arr').value;
+  if (!ligne || !dep || !arr) { showToast('Ligne, départ et arrivée sont requis','error'); return; }
+  // Mettre à jour en conservant l'id et les autres champs éventuels
+  trains[idx] = {
+    ...trains[idx],
+    ligne,
+    dep,
+    arr,
+    sens:  document.getElementById('ct-sens').value,
+    label: document.getElementById('ct-label').value.trim()
+  };
+  saveTrainsLocal();
+  populateTrainSelects();
+  renderTrains();
+  document.getElementById('edit-train-modal').classList.remove('open');
+  editTrainId = null;
+  showToast('Train modifié — pensez à sauvegarder la config sur GitHub', 'success');
+}
+
+
 function onStatutChange() {
   document.getElementById('retard-group').style.display =
     document.getElementById('f-statut').value === 'retard' ? 'flex' : 'none';
@@ -760,7 +848,7 @@ function sauvegarderModif() {
   showToast('Trajet modifié','success');
 }
 
-document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape') { closeModal(); closeTrainModal(); } });
 
 // ── Stats ──
 function renderStats() {
